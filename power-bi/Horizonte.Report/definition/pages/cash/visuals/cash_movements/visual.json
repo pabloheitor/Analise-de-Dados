@@ -1,0 +1,72 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "cash_movements",
+  "position": {
+    "x": 20,
+    "y": 405,
+    "width": 1240,
+    "height": 265,
+    "z": 0
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendar"
+                    }
+                  },
+                  "Property": "YearMonth"
+                }
+              },
+              "queryRef": "Calendar.YearMonth",
+              "nativeQueryRef": "YearMonth",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "monthly_finance"
+                    }
+                  },
+                  "Property": "Entradas de caixa"
+                }
+              },
+              "queryRef": "monthly_finance.Entradas de caixa",
+              "nativeQueryRef": "Entradas de caixa",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "monthly_finance"
+                    }
+                  },
+                  "Property": "Saídas de caixa"
+                }
+              },
+              "queryRef": "monthly_finance.Saídas de caixa",
+              "nativeQueryRef": "Saídas de caixa",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

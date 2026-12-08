@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "contribution_chart",
+  "position": {
+    "x": 20,
+    "y": 125,
+    "width": 560,
+    "height": 545,
+    "z": 0
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "product_month"
+                    }
+                  },
+                  "Property": "category"
+                }
+              },
+              "queryRef": "product_month.category",
+              "nativeQueryRef": "category",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "product_month"
+                    }
+                  },
+                  "Property": "Contribuição dos produtos"
+                }
+              },
+              "queryRef": "product_month.Contribuição dos produtos",
+              "nativeQueryRef": "Contribuição dos produtos",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

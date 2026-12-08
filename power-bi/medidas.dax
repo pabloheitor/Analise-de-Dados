@@ -1,0 +1,31 @@
+// Crie uma medida por definição em monthly_finance, salvo o bloco de produtos.
+Receita líquida = SUM(monthly_finance[revenue])
+CMV = SUM(monthly_finance[cogs])
+Custos operacionais diretos = SUM(monthly_finance[direct_cost])
+Despesas totais = SUM(monthly_finance[total_expense])
+Lucro bruto = [Receita líquida] - [CMV]
+Lucro líquido = [Lucro bruto] - [Custos operacionais diretos] - [Despesas totais]
+Margem bruta = IF([Receita líquida] > 0, DIVIDE([Lucro bruto], [Receita líquida]))
+Margem líquida = IF([Receita líquida] > 0, DIVIDE([Lucro líquido], [Receita líquida]))
+Receita mês anterior = CALCULATE([Receita líquida], DATEADD(Calendar[Date], -1, MONTH))
+Receita ano anterior = CALCULATE([Receita líquida], DATEADD(Calendar[Date], -1, YEAR))
+Receita variação mensal = IF([Receita mês anterior] > 0, DIVIDE([Receita líquida] - [Receita mês anterior], [Receita mês anterior]))
+Receita variação anual = IF([Receita ano anterior] > 0, DIVIDE([Receita líquida] - [Receita ano anterior], [Receita ano anterior]))
+Caixa final =
+    VAR LastMonth = MAX(monthly_finance[month])
+    RETURN CALCULATE(SUM(monthly_finance[cash_close]), monthly_finance[month] = LastMonth)
+Contas vencidas =
+    VAR LastMonth = MAX(monthly_finance[month])
+    RETURN CALCULATE(SUM(monthly_finance[overdue_receivables]), monthly_finance[month] = LastMonth)
+Retorno sobre capital operacional =
+    VAR Capital = AVERAGE(monthly_finance[capital_average])
+    RETURN
+        IF(HASONEVALUE(Calendar[Year]) && COUNTROWS(monthly_finance) = 12 && Capital > 0,
+            DIVIDE(SUM(monthly_finance[nopat]), Capital))
+
+// Crie as medidas a seguir em product_month.
+Receita dos produtos = SUM(product_month[revenue])
+Contribuição dos produtos =
+    [Receita dos produtos] - SUM(product_month[cogs]) - SUM(product_month[direct_cost])
+Margem de contribuição =
+    IF([Receita dos produtos] > 0, DIVIDE([Contribuição dos produtos], [Receita dos produtos]))

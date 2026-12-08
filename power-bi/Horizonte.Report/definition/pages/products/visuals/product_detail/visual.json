@@ -1,0 +1,98 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "product_detail",
+  "position": {
+    "x": 600,
+    "y": 125,
+    "width": 660,
+    "height": 545,
+    "z": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "product_month"
+                    }
+                  },
+                  "Property": "category"
+                }
+              },
+              "queryRef": "product_month.category",
+              "nativeQueryRef": "category",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "product_month"
+                    }
+                  },
+                  "Property": "product"
+                }
+              },
+              "queryRef": "product_month.product",
+              "nativeQueryRef": "product",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "product_month"
+                    }
+                  },
+                  "Property": "Receita dos produtos"
+                }
+              },
+              "queryRef": "product_month.Receita dos produtos",
+              "nativeQueryRef": "Receita dos produtos",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "product_month"
+                    }
+                  },
+                  "Property": "Contribuição dos produtos"
+                }
+              },
+              "queryRef": "product_month.Contribuição dos produtos",
+              "nativeQueryRef": "Contribuição dos produtos",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "product_month"
+                    }
+                  },
+                  "Property": "Margem de contribuição"
+                }
+              },
+              "queryRef": "product_month.Margem de contribuição",
+              "nativeQueryRef": "Margem de contribuição",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

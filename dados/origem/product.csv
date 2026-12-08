@@ -1,0 +1,7 @@
+product_id,category_id,sku,name
+1,1,HZ-1,Papel A4
+2,1,HZ-2,Caderno
+3,2,HZ-3,Pasta arquivo
+4,2,HZ-4,Caixa organizadora
+5,3,HZ-5,Toner
+6,3,HZ-6,Cartucho

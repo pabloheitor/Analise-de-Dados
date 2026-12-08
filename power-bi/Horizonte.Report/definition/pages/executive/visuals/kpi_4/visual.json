@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "kpi_4",
+  "position": {
+    "x": 1020,
+    "y": 115,
+    "width": 240,
+    "height": 110,
+    "z": 0
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "monthly_finance"
+                    }
+                  },
+                  "Property": "Retorno sobre capital operacional"
+                }
+              },
+              "queryRef": "monthly_finance.Retorno sobre capital operacional",
+              "nativeQueryRef": "Retorno sobre capital operacional",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
